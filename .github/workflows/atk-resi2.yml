@@ -84,7 +84,7 @@ jobs:
               ctx.check_hostname = False
               ctx.verify_mode = ssl.CERT_NONE
               s = ctx.wrap_socket(raw, server_hostname=HOST)
-              s.sendall(("GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: Mozilla/5.0\r\n"
+              s.sendall(("GET %s HTTP/1.1\r\nHost: %s\r\nUser-Agent: Mozilla/5.0\r\nAccept-Encoding: identity\r\n"
                          "Connection: close\r\n\r\n" % (PATH, HOST)).encode())
               n = 0
               first = b""
@@ -131,4 +131,5 @@ jobs:
           STOP.set()
           print("done ok=%d fail=%d bytes=%.2fGB" % (S["ok"], S["fail"], S["bytes"] / 1073741824))
           PY
+
 
