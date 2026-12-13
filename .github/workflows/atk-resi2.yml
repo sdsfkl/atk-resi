@@ -8,7 +8,7 @@ on:
         default: "2"
       threads:
         description: "threads per shard"
-        default: "12"
+        default: "16"
       shards:
         description: "shard count (1-5 recommended)"
         default: "5"
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - name: run
         env:
@@ -131,3 +131,4 @@ jobs:
           STOP.set()
           print("done ok=%d fail=%d bytes=%.2fGB" % (S["ok"], S["fail"], S["bytes"] / 1073741824))
           PY
+
